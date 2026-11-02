@@ -1,0 +1,16 @@
+# Gegenereerde .NET buildbestanden
+**/bin/
+**/obj/
+ 
+# Visual Studio
+.vs/
+ 
+# Lokale VS Code-instellingen
+.vscode/
+ 
+# Gebruikersspecifieke bestanden
+*.user
+*.suo
+ 
+# Logbestanden
+*.log
