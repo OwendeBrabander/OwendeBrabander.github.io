@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using PortfolioApi.Data;
+using PortfolioApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
  
@@ -15,8 +16,13 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<PortfolioDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
  
+ //Wanneer een class om IProjectService vraagt, geef dan een ProjectService.
+builder.Services.AddScoped<IProjectService, ProjectService>();
+
+builder.Services.AddScoped<IBlogpostService, BlogpostService>();
+
 var app = builder.Build();
- 
+
 // Swagger alleen beschikbaar maken tijdens ontwikkeling.
 if (app.Environment.IsDevelopment())
 {
