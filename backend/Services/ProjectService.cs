@@ -33,15 +33,15 @@ public class ProjectService : IProjectService
     }
  
     public async Task<ProjectDto> CreateAsync(
-        CreateProjectDto dto)
+        CreateProjectDto CreateDTO)
     {
         var project = new Project
         {
-            Titel = dto.Titel,
-            Beschrijving = dto.Beschrijving,
-            Categorie = dto.Categorie,
-            GitHubUrl = dto.GitHubUrl,
-            Datum = dto.Datum
+            Titel = CreateDTO.Titel,
+            Beschrijving = CreateDTO.Beschrijving,
+            Categorie = CreateDTO.Categorie,
+            GitHubUrl = CreateDTO.GitHubUrl,
+            Datum = CreateDTO.Datum
         };
  
         _context.Projects.Add(project);
@@ -52,7 +52,7 @@ public class ProjectService : IProjectService
  
     public async Task<ProjectDto?> UpdateAsync(
         int id,
-        UpdateProjectDto dto)
+        UpdateProjectDto UpdateDTO)
     {
         var project = await _context.Projects.FindAsync(id);
  
@@ -61,11 +61,19 @@ public class ProjectService : IProjectService
             return null;
         }
  
-        project.Titel = dto.Titel;
-        project.Beschrijving = dto.Beschrijving;
-        project.Categorie = dto.Categorie;
-        project.GitHubUrl = dto.GitHubUrl;
-        project.Datum = dto.Datum;
+        project.Titel = UpdateDTO.Titel;
+        project.Beschrijving = UpdateDTO.Beschrijving;
+        project.Categorie = UpdateDTO.Categorie;
+        project.GitHubUrl = UpdateDTO.GitHubUrl;
+        project.Datum = UpdateDTO.Datum;
+ 
+
+
+
+
+
+
+
  
         await _context.SaveChangesAsync();
  

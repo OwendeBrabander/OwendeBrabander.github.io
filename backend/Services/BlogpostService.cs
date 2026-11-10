@@ -43,13 +43,13 @@ public class BlogpostService : IBlogpostService
     }
  
     public async Task<BlogpostDto> CreateAsync(
-        CreateBlogpostDto dto)
+        CreateBlogpostDto CreateDTO)
     {
         var blogpost = new Blogpost
         {
-            Titel = dto.Titel,
-            Inhoud = dto.Inhoud,
-            Publicatiedatum = dto.Publicatiedatum
+            Titel = CreateDTO.Titel,
+            Inhoud = CreateDTO.Inhoud,
+            Publicatiedatum = CreateDTO.Publicatiedatum
         };
  
         _context.Blogposts.Add(blogpost);
@@ -60,7 +60,7 @@ public class BlogpostService : IBlogpostService
  
     public async Task<BlogpostDto?> UpdateAsync(
         int id,
-        UpdateBlogpostDto dto)
+        UpdateBlogpostDto UpdateDTO)
     {
         var blogpost = await _context.Blogposts.FindAsync(id);
  
@@ -69,9 +69,9 @@ public class BlogpostService : IBlogpostService
             return null;
         }
  
-        blogpost.Titel = dto.Titel;
-        blogpost.Inhoud = dto.Inhoud;
-        blogpost.Publicatiedatum = dto.Publicatiedatum;
+        blogpost.Titel = UpdateDTO.Titel;
+        blogpost.Inhoud = UpdateDTO.Inhoud;
+        blogpost.Publicatiedatum = UpdateDTO.Publicatiedatum;
  
         await _context.SaveChangesAsync();
  
