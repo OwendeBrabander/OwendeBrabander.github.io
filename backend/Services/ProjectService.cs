@@ -35,6 +35,7 @@ public class ProjectService : IProjectService
     public async Task<ProjectDto> CreateAsync(
         CreateProjectDto CreateDTO)
     {
+        //Maak een nieuwe entity aan met de gegevens uit de DTO.
         var project = new Project
         {
             Titel = CreateDTO.Titel,
@@ -44,7 +45,9 @@ public class ProjectService : IProjectService
             Datum = CreateDTO.Datum
         };
  
+        
         _context.Projects.Add(project);
+        //Slaat de wijzigingen op in de database. SQL Server geeft id bij.
         await _context.SaveChangesAsync();
  
         return ToDto(project);
@@ -67,13 +70,6 @@ public class ProjectService : IProjectService
         project.GitHubUrl = UpdateDTO.GitHubUrl;
         project.Datum = UpdateDTO.Datum;
  
-
-
-
-
-
-
-
  
         await _context.SaveChangesAsync();
  
