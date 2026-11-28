@@ -91,5 +91,7 @@ app.UseAuthorization();
 
 // Zoekt controllers en koppelt hun routes.
 app.MapControllers();
+
+await IdentitySeeder.SeedRolesAsync(app.Services);
  
 app.Run();
