@@ -52,6 +52,23 @@ public class CustomWebApplicationFactory
             context.Database.Migrate();
         });
     }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            using var scope = Services.CreateScope();
+     
+            var context =
+                scope.ServiceProvider
+                    .GetRequiredService<PortfolioDbContext>();
+     
+            context.Database.EnsureDeleted();
+        }
+     
+        base.Dispose(disposing);
+    }
+
 }
  
    
