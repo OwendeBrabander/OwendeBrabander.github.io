@@ -35,3 +35,68 @@
     Voor deze opdracht worden Editor en Admin alleen lokaal toegekend. Registreer eerst de testgebruikers en voeg daarna in de lokale PortfolioDb-database een koppeling toe in AspNetUserRoles.
 
     Na een rolwijziging moet de gebruiker uitloggen en opnieuw inloggen, omdat de bestaande authenticatiecookie nog de oude rolclaims bevat.
+
+# ASP.NET Core Identity
+ 
+ASP.NET Core Identity wordt gebruikt voor:
+ 
+- gebruikersregistratie;
+- veilige wachtwoordhashing;
+- inloggen;
+- cookies;
+- uitloggen;
+- gebruikersrollen;
+- autorisatie.
+ 
+Wachtwoorden worden niet als gewone tekst in de database opgeslagen. Identity verwerkt en hasht de wachtwoorden via `UserManager`.
+ 
+# Beschikbare rollen
+ 
+Bij het starten van de API maakt `IdentitySeeder` automatisch de volgende rollen aan:
+ 
+- Gast
+- Editor
+- Admin
+ 
+De seeder controleert eerst of een rol al bestaat. Daardoor worden geen dubbele rollen aangemaakt wanneer de API opnieuw wordt gestart.
+ 
+# Registratie
+ 
+Nieuwe gebruikers kunnen zich registreren via:
+ 
+```http
+POST /api/auth/register
+```
+ 
+Voorbeeld van een requestbody:
+ 
+```json
+{
+  "email": "lokaal-testadres@example.com",
+  "password": "vul-lokaal-een-geldig-wachtwoord-in"
+}
+```
+ 
+Iedere nieuwe gebruiker krijgt automatisch de rol:
+ 
+```text
+Gast
+```
+ 
+De client kan tijdens registratie niet zelf de rol Editor of Admin kiezen.
+ 
+Gebruik alleen zelfgekozen lokale testgegevens. Zet gebruikte wachtwoorden niet in documentatie, screenshots of Git.
+ 
+# Login
+ 
+Inloggen gebeurt via:
+ 
+```http
+POST /api/auth/login
+```
+ 
+Bij een geldige login geeft de API een authenticatiecookie terug.
+ 
+De cookie heeft de naam:
+ 
+```text
