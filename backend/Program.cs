@@ -95,3 +95,8 @@ app.MapControllers();
 await IdentitySeeder.SeedRolesAsync(app.Services);
  
 app.Run();
+
+public partial class Program
+{
+}
+ 

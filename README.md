@@ -24,3 +24,14 @@
     dotnet run --launch-profile https
 
     dan neem je de listening to https link over in browser en voor swagger gebruiken zet je erachter /swagger
+
+#Lokale Identity-rollen
+    Bij het starten van de API maakt IdentitySeeder automatisch de rollen Gast, Editor en Admin aan.
+
+    Iedere gebruiker die zich registreert via:
+
+    POST /api/auth/register krijgt automatisch de rol Gast.
+
+    Voor deze opdracht worden Editor en Admin alleen lokaal toegekend. Registreer eerst de testgebruikers en voeg daarna in de lokale PortfolioDb-database een koppeling toe in AspNetUserRoles.
+
+    Na een rolwijziging moet de gebruiker uitloggen en opnieuw inloggen, omdat de bestaande authenticatiecookie nog de oude rolclaims bevat.
