@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using PortfolioApi.DTOs.Projects;
 using PortfolioApi.Services;
+using Microsoft.AspNetCore.Authorization;
  
 namespace PortfolioApi.Controllers;
  
@@ -15,6 +16,7 @@ public class ProjectsController : ControllerBase
         _projectService = projectService;
     }
  
+    [AllowAnonymous]
     [HttpGet]
     public async Task<ActionResult<IReadOnlyList<ProjectDto>>> GetAll()
     {
@@ -23,6 +25,7 @@ public class ProjectsController : ControllerBase
         return Ok(projects);
     }
  
+    [AllowAnonymous]
     [HttpGet("{id:int}")]
     public async Task<ActionResult<ProjectDto>> GetById(int id)
     {
@@ -36,6 +39,7 @@ public class ProjectsController : ControllerBase
         return Ok(project);
     }
  
+    [Authorize(Policy = "CanWrite")]
     [HttpPost]
     public async Task<ActionResult<ProjectDto>> Create(
         CreateProjectDto dto)
@@ -49,6 +53,7 @@ public class ProjectsController : ControllerBase
             createdProject);
     }
  
+    [Authorize(Policy = "CanWrite")]
     [HttpPut("{id:int}")]
     public async Task<ActionResult<ProjectDto>> Update(
         int id,
@@ -65,6 +70,7 @@ public class ProjectsController : ControllerBase
         return Ok(updatedProject);
     }
  
+    [Authorize(Policy = "CanWrite")]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {
