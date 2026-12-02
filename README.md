@@ -25,6 +25,35 @@
 
     dan neem je de listening to https link over in browser en voor swagger gebruiken zet je erachter /swagger
 
+#Tests uitvoeren
+De API hoeft niet apart gestart te worden.
+
+Voer vanuit de hoofdmap van de repository uit:
+dotnet test .\tests\PortfolioApi.Tests\PortfolioApi.Tests.csproj
+
+Of voer alle projecten in de solution uit:
+dotnet test Portfolio.sln
+
+Als de solution Portfolio.slnx heet:
+dotnet test Portfolio.slnx
+
+#De tests controleren onder andere:
+    publieke GET-routes;
+    401 Unauthorized zonder login;
+    403 Forbidden voor Gast;
+    toegestane schrijfactie voor Editor;
+    toegestane schrijfactie voor Admin;
+    succesvolle registratie;
+    automatische Gast-rol;
+    dubbele registratie;
+    succesvolle login;
+    authenticatiecookie;
+    login met verkeerd wachtwoord;
+    huidige gebruiker via /api/auth/me;
+    logout;
+    volledige CRUD-cyclus voor Project;
+    volledige CRUD-cyclus voor Blogpost.
+
 #Lokale Identity-rollen
     Bij het starten van de API maakt IdentitySeeder automatisch de rollen Gast, Editor en Admin aan.
 
@@ -36,7 +65,7 @@
 
     Na een rolwijziging moet de gebruiker uitloggen en opnieuw inloggen, omdat de bestaande authenticatiecookie nog de oude rolclaims bevat.
 
-# ASP.NET Core Identity
+#ASP.NET Core Identity
  
 ASP.NET Core Identity wordt gebruikt voor:
  
@@ -50,7 +79,7 @@ ASP.NET Core Identity wordt gebruikt voor:
  
 Wachtwoorden worden niet als gewone tekst in de database opgeslagen. Identity verwerkt en hasht de wachtwoorden via `UserManager`.
  
-# Beschikbare rollen
+#Beschikbare rollen
  
 Bij het starten van de API maakt `IdentitySeeder` automatisch de volgende rollen aan:
  
@@ -60,7 +89,7 @@ Bij het starten van de API maakt `IdentitySeeder` automatisch de volgende rollen
  
 De seeder controleert eerst of een rol al bestaat. Daardoor worden geen dubbele rollen aangemaakt wanneer de API opnieuw wordt gestart.
  
-# Registratie
+#Registratie
  
 Nieuwe gebruikers kunnen zich registreren via:
  
@@ -87,7 +116,7 @@ De client kan tijdens registratie niet zelf de rol Editor of Admin kiezen.
  
 Gebruik alleen zelfgekozen lokale testgegevens. Zet gebruikte wachtwoorden niet in documentatie, screenshots of Git.
  
-# Login
+#Login
  
 Inloggen gebeurt via:
  
