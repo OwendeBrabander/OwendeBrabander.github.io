@@ -7,13 +7,33 @@ import BlogPage from "./pages/BlogPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import ProjectDetailPage from "./pages/ProjectDetailPage.jsx";
 import BlogDetailPage from "./pages/BlogDetailPage.jsx";
+import LoginPage from "./pages/LoginPage.jsx";
+import RegisterPage from "./pages/RegisterPage.jsx";
+import { useAuth } from "./hooks/useAuth";
+import StatusMessage from "./components/StatusMessage.jsx";
  
 function App() {
+
+  const { laden, authFout } = useAuth();
+
     return (
         <>
             <Navbar />
  
             <main className="content">
+              {laden && (
+                  <StatusMessage
+                      bericht="Aanmeldstatus wordt gecontroleerd..."
+                      type="info"
+                  />
+              )}
+               
+              {authFout && (
+                  <StatusMessage
+                      bericht={authFout}
+                      type="error"
+                  />
+              )}
                 <Routes>
                     <Route path="/" element={<HomePage />} />
  
@@ -36,6 +56,16 @@ function App() {
                         path="/blog/:id"
                         element={<BlogDetailPage />}
                     />  
+
+                    <Route
+                        path="/login"
+                        element={<LoginPage />}
+                    />
+
+                    <Route
+                        path="/registreren"
+                        element={<RegisterPage />}
+                    />
 
                     <Route
                         path="*"

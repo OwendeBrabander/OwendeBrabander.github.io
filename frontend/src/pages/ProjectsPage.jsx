@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { getProjects } from "../api/projectsApi";
 import { Link } from "react-router";
+import { useAuth } from "../hooks/useAuth";
  
 function ProjectsPage() {
     const [projecten, setProjecten] = useState([]);
     const [laden, setLaden] = useState(true);
     const [fout, setFout] = useState("");
     const [gekozenCategorie, setGekozenCategorie] = useState("Alles");
- 
+    const { magBeheren } = useAuth();
     
     useEffect(() => {
         const controller = new AbortController();
@@ -60,8 +61,11 @@ function ProjectsPage() {
     return (
         <section className="content-box">
             <h1>Mijn projecten</h1>
-
-            
+          {magBeheren && (
+              <p className="beheer-info">
+                  Je hebt beheerrechten voor projecten.
+              </p>
+          )}  
             <div className="filter-container">
                 <label htmlFor="categorie-filter">
                     Filter op categorie:
