@@ -1,0 +1,21 @@
+# npm-afhankelijkheden
+node_modules/
+ 
+# Vite-productiebuild
+dist/
+ 
+# Git
+.git/
+.gitignore
+ 
+# Lokale geheimen
+.env
+.env.*
+!.env.example
+ 
+# Logs
+*.log
+ 
+# Lokale editorinstellingen
+.vscode/
+.idea/
