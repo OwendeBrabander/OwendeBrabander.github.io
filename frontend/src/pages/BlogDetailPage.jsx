@@ -1,13 +1,20 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link,useNavigate, useParams } from "react-router";
 import { getBlogpostById } from "../api/blogpostsApi";
+import { useAuth } from "../hooks/useAuth";
+import { deleteBlogpost } from "../api/blogpostsApi";
+import StatusMessage from "../components/StatusMessage.jsx";
  
 function BlogDetailPage() {
     const { id } = useParams();
- 
     const [blogpost, setBlogpost] = useState(null);
     const [laden, setLaden] = useState(true);
     const [fout, setFout] = useState("");
+    const { magBeheren } = useAuth();
+    const navigate = useNavigate();
+     
+    const [verwijderen, setVerwijderen] = useState(false);
+    const [verwijderFout, setVerwijderFout] = useState("");
  
     useEffect(() => {
         const controller = new AbortController();
@@ -42,6 +49,33 @@ function BlogDetailPage() {
         return () => controller.abort();
     }, [id]);
  
+    async function handleDelete() {
+    const bevestigd = window.confirm(
+        "Weet je zeker dat je deze blogpost wilt verwijderen?"
+    );
+
+    if (!bevestigd) {
+        return;
+    }
+
+    setVerwijderen(true);
+    setVerwijderFout("");
+
+    try {
+        await deleteBlogpost(blogpost.id);
+
+        navigate("/blog", {
+            state: {
+                melding: "Blogpost succesvol verwijderd."
+            }
+        });
+    } catch (error) {
+        setVerwijderFout(error.message);
+    } finally {
+        setVerwijderen(false);
+    }
+}
+
     return (
         <section className="content-box">
             <h1>Blogdetails</h1>
@@ -70,6 +104,33 @@ function BlogDetailPage() {
                     </p>
  
                     <p>{blogpost.inhoud}</p>
+
+                    {magBeheren && (
+                    <div>
+                        <Link
+                            className="beheer-knop"
+                            to={`/blog/${blogpost.id}/bewerken`}
+                    >
+                        Blogpost wijzigen
+                    </Link>
+
+                    <button
+                        type="button"
+                        className="verwijder-knop"
+                        onClick={handleDelete}
+                        disabled={verwijderen}
+                    >
+                        {verwijderen
+                            ? "Verwijderen..."
+                            : "Blogpost verwijderen"}
+                    </button>
+                </div>
+            )}
+            <StatusMessage
+                bericht={verwijderFout}
+                type="error"
+            />
+
                 </article>
             )}
  

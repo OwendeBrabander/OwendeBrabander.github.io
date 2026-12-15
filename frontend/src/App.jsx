@@ -10,7 +10,9 @@ import BlogDetailPage from "./pages/BlogDetailPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import { useAuth } from "./hooks/useAuth";
-import StatusMessage from "./components/StatusMessage.jsx";
+import StatusMessage from "./components/StatusMessage.jsx"
+import ProjectFormPage from "./pages/ProjectFormPage.jsx";
+import BlogpostFormPage from "./pages/BlogpostFormPage.jsx";
  
 function App() {
 
@@ -48,6 +50,16 @@ function App() {
                     />
 
                     <Route
+                        path="/projecten/nieuw"
+                        element={<ProjectFormPage />}
+                    />
+
+                    <Route
+                        path="/projecten/:id/bewerken"
+                        element={<ProjectFormPage />}
+                    />
+
+                    <Route
                         path="/blog"
                         element={<BlogPage />}
                     />
@@ -56,6 +68,16 @@ function App() {
                         path="/blog/:id"
                         element={<BlogDetailPage />}
                     />  
+
+                    <Route
+                        path="/blog/nieuw"
+                        element={<BlogpostFormPage />}
+                    />
+
+                    <Route
+                        path="/blog/:id/bewerken"
+                        element={<BlogpostFormPage />}
+                    />
 
                     <Route
                         path="/login"

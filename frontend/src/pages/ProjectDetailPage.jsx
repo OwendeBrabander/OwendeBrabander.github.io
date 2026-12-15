@@ -1,14 +1,22 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router";
- 
-import { getProjectById } from "../api/projectsApi";
+import { useAuth } from "../hooks/useAuth"; 
+import { getProjectById, deleteProject } from "../api/projectsApi";
+import { Link, useNavigate, useParams } from "react-router";
+import StatusMessage from "../components/StatusMessage.jsx";
+
  
 function ProjectDetailPage() {
     const { id } = useParams();
+    const { magBeheren } = useAuth();
  
     const [project, setProject] = useState(null);
     const [laden, setLaden] = useState(true);
     const [fout, setFout] = useState("");
+
+    const navigate = useNavigate();
+     
+    const [verwijderen, setVerwijderen] = useState(false);
+    const [verwijderFout, setVerwijderFout] = useState("");
  
     useEffect(() => {
     const controller = new AbortController();
@@ -40,10 +48,40 @@ function ProjectDetailPage() {
 
     laadProject();
 
-    return () => {
-        controller.abort();
-    };
-}, [id]);
+            return () => {
+                controller.abort();
+            };
+    }, [id]);
+    
+    async function handleDelete() {
+    const bevestigd = window.confirm(
+        "Weet je zeker dat je dit project wilt verwijderen?"
+    );
+
+    if (!bevestigd) {
+        return;
+    }
+
+    setVerwijderen(true);
+    setVerwijderFout("");
+
+    try {
+        await deleteProject(project.id);
+
+        navigate("/projecten", {
+            state: {
+                melding: "Project succesvol verwijderd."
+            }
+        });
+    } catch (error) {
+        setVerwijderFout(error.message);
+    } finally {
+        setVerwijderen(false);
+    }
+}
+
+    
+
 
     return (
         <section className="content-box">
@@ -94,6 +132,34 @@ function ProjectDetailPage() {
                             </a>
                         </p>
                     )}
+
+                    {magBeheren && (
+                        <Link
+                            className="beheer-knop"
+                            to={`/projecten/${project.id}/bewerken`}
+                        >
+                            Project wijzigen
+                        </Link>
+                    )}
+
+                    {magBeheren && (
+                        <button
+                            type="button"
+                            className="verwijder-knop"
+                            onClick={handleDelete}
+                            disabled={verwijderen}
+                        >
+                             {verwijderen
+                                ? "Verwijderen..."
+                                : "Project verwijderen"}
+                        </button>
+                    )}
+
+                    <StatusMessage
+                        bericht={verwijderFout}
+                        type="error"
+                    />
+
                 </article>
             )}
      

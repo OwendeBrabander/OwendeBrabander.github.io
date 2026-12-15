@@ -1,11 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { getBlogposts } from "../api/blogpostsApi";
+import { useAuth } from "../hooks/useAuth";
+import { useLocation } from "react-router";
  
 function BlogPage() {
     const [blogposts, setBlogposts] = useState([]);
     const [laden, setLaden] = useState(true);
     const [fout, setFout] = useState("");
+    const { magBeheren } = useAuth();
+    const location = useLocation();
  
     useEffect(() => {
         const controller = new AbortController();
@@ -39,6 +43,18 @@ function BlogPage() {
     return (
         <section className="content-box">
             <h1>Mijn blog</h1>
+
+            {location.state?.melding && (
+                <p role="status" className="status-message success">
+                    {location.state.melding}
+                </p>
+            )}
+
+            {magBeheren && (
+                <Link className="beheer-knop" to="/blog/nieuw">
+                    Blogpost toevoegen
+                </Link>
+            )}
  
             {laden && (
                 <p role="status">Blogposts worden geladen...</p>
