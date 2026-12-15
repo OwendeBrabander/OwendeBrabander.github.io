@@ -129,3 +129,216 @@ Bij een geldige login geeft de API een authenticatiecookie terug.
 De cookie heeft de naam:
  
 ```text
+
+
+# Opdracht 5: React-frontend
+ 
+Voor opdracht 5 heb ik mijn bestaande ASP.NET Core Web API
+gekoppeld aan een nieuwe React-frontend.
+ 
+De frontend is gebouwd met React en Vite en gebruikt React Router
+voor navigatie tussen de verschillende pagina's.
+ 
+Projecten en blogposts worden via HTTP-requests opgehaald uit
+mijn eigen ASP.NET Core API. De API gebruikt Entity Framework Core
+om gegevens uit SQL Server op te halen en op te slaan.
+ 
+De frontend bevat daarnaast registratie, login, logout en
+beheerfunctionaliteit voor gebruikers met de rol Editor of Admin.
+
+## Projectstructuur
+ 
+De repository bevat drie belangrijke onderdelen:
+ 
+- `frontend/`: React-applicatie met Vite.
+- `backend/`: ASP.NET Core Web API.
+- `tests/`: xUnit-integratietests.
+ 
+### Frontend
+ 
+De React-app is georganiseerd in verschillende mappen:
+ 
+- `components/`: herbruikbare interfaceonderdelen.
+- `pages/`: pagina's die via React Router bereikbaar zijn.
+- `api/`: functies voor HTTP-requests.
+- `context/`: gedeelde authenticatiestatus.
+- `hooks/`: herbruikbare React-hooks.
+ 
+### Backend
+ 
+De backend gebruikt een lagenstructuur:
+ 
+- Controllers voor HTTP-afhandeling.
+- Services voor applicatielogica.
+- DTO's voor gegevensuitwisseling.
+- Entities voor databaseobjecten.
+- PortfolioDbContext voor EF Core-datatoegang.
+ 
+ ## Applicatie lokaal starten
+  
+ Voor het lokaal uitvoeren van de applicatie zijn nodig:
+  
+ - .NET 10 SDK
+ - Node.js en npm
+ - SQL Server Express LocalDB
+ - EF Core CLI-tool
+  
+ ### 1. Database controleren
+  
+ Controleer of LocalDB beschikbaar is:
+  
+ ```powershell
+ sqllocaldb info
+ ```
+  
+ De instance `MSSQLLocalDB` moet aanwezig zijn.
+  
+ ### 2. Database aanmaken of bijwerken
+  
+ Open een terminal in de repositoryroot:
+  
+ ```powershell
+ cd backend
+ dotnet ef database update
+ ```
+  
+ Hiermee worden de EF Core-migraties toegepast.
+  
+ ### 3. Backend starten
+  
+ Voer vanuit `backend` uit:
+  
+ ```powershell
+ dotnet run --launch-profile https
+ ```
+  
+ De API wordt gestart op het HTTPS-adres dat in de terminal verschijnt.
+  
+ Swagger UI is bereikbaar via `/swagger`.
+  
+ ### 4. Frontend starten
+  
+ Open een tweede terminal.
+  
+ Ga vanuit de repositoryroot naar:
+  
+ ```powershell
+ cd frontend
+ ```
+  
+ Installeer indien nodig de npm-pakketten:
+  
+ ```powershell
+ npm.cmd install
+ ```
+  
+ Start de React-ontwikkelserver:
+  
+ ```powershell
+ npm.cmd run dev
+ ```
+  
+ Open het lokale adres dat Vite toont.
+  
+ ### 5. Lokale API-koppeling
+  
+ In `frontend/vite.config.js` staat een proxyconfiguratie.
+  
+ Requests die beginnen met `/api` worden doorgestuurd naar
+ het HTTPS-adres van de ASP.NET Core-backend.
+  
+ De poort in `vite.config.js` moet overeenkomen met de poort
+ waarop de backend draait.
+
+ ## Gebruikersrollen in React
+  
+ De applicatie gebruikt drie rollen:
+  
+ - Gast
+ - Editor
+ - Admin
+  
+ Iedere bezoeker mag projecten en blogposts bekijken.
+  
+ Een nieuwe gebruiker krijgt bij registratie automatisch de rol Gast.
+  
+ Editor en Admin mogen projecten en blogposts toevoegen, wijzigen
+ en verwijderen.
+  
+ React controleert de rollen om de juiste beheerknoppen te tonen.
+  
+ De daadwerkelijke autorisatie wordt uitgevoerd door de backend
+ met de CanWrite-policy.
+  
+ Na een rolwijziging moet de gebruiker opnieuw inloggen,
+ zodat Identity de actuele rollen in de authenticatiecookie opneemt.
+
+ ## Cookie-authenticatie en beveiliging
+  
+ De React-app gebruikt ASP.NET Core Identity voor authenticatie.
+  
+ Bij een succesvolle login geeft de API een authenticatiecookie terug.
+ De browser bewaart deze cookie en stuurt deze bij volgende
+ requests automatisch mee.
+  
+ De cookie is ingesteld met HttpOnly, Secure en SameSite=Lax.
+  
+ React bewaart geen wachtwoorden of authenticatiecookies in localStorage.
+  
+ Na het vernieuwen van de pagina vraagt AuthProvider via
+ GET /api/auth/me opnieuw de huidige gebruiker en rollen op.
+  
+ ### CSRF
+  
+ Cookie-authenticatie vraagt aandacht voor Cross-Site Request Forgery.
+  
+ Bij CSRF probeert een andere website ongewenste requests uit te
+ voeren via de browser van een ingelogde gebruiker.
+  
+ De huidige applicatie gebruikt een lokale Vite-proxy,
+ HTTPS en cookie-instellingen zoals SameSite=Lax.
+  
+ Deze instellingen vormen nog geen volledige CSRF-beveiliging.
+  
+ Voor een latere deployment moet aanvullende antiforgery-bescherming
+ worden geïmplementeerd en getest voor schrijfacties.
+  
+ Ook moeten de productie-instellingen voor cookies, HTTPS,
+ CORS en de frontend- en backenddomeinen worden gecontroleerd.
+
+ ## Frontend bouwen
+  
+ Ga naar de frontendmap:
+  
+ ```powershell
+ cd frontend
+ ```
+  
+ Voer uit:
+  
+ ```powershell
+ npm.cmd run build
+ ```
+  
+ Vite maakt de productiebuild in de map `dist`.
+  
+ ## Backendtests uitvoeren
+  
+ Voer vanuit de repositoryroot uit:
+  
+ ```powershell
+ dotnet test .\tests\PortfolioApi.Tests\PortfolioApi.Tests.csproj
+ ```
+  
+ De tests controleren onder andere:
+  
+ - CRUD voor projecten.
+ - CRUD voor blogposts.
+ - Registratie.
+ - Login.
+ - Cookie-authenticatie.
+ - Autorisatie voor Gast, Editor en Admin.
+ - HTTP-statuscodes zoals 200, 201, 204, 401, 403 en 404.
+  
+ De tests gebruiken WebApplicationFactory en een afzonderlijke
+ SQL Server LocalDB-testdatabase.
