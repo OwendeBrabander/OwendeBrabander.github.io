@@ -1,0 +1,190 @@
+* {
+    box-sizing: border-box;
+}
+ 
+html {
+    min-height: 100%;
+}
+ 
+body {
+    margin: 0;
+    min-width: 320px;
+ 
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+ 
+    color: #172554;
+    background-color: #38bdf8;
+}
+ 
+/* Vaste achtergrondlaag */
+body::before {
+    content: "";
+ 
+    position: fixed;
+    inset: 0;
+ 
+    background-image: url("/images/Green Hill Zone.avif");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+ 
+    z-index: -1;
+}
+ 
+#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Text Boxes */
+.content {
+    width: 90%;
+    max-width: 900px;
+ 
+    margin: 40px auto;
+    padding: 24px;
+ 
+    background-color: #2563eb;
+    border: 10px solid #facc15;
+    border-radius: 16px;
+ 
+    flex: 1;
+}
+ 
+.content-box {
+    padding: 24px;
+    margin-bottom: 20px;
+ 
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+}
+ 
+.content-box h1,
+.content-box h2 {
+    margin-top: 0;
+}
+ 
+.content-box p {
+    max-width: 65ch;
+}
+
+/* Navigatie Computer */
+.site-header {
+    padding: 20px;
+ 
+    background-color: #1e293b;
+    border-bottom: 5px solid #facc15;
+}
+ 
+.nav-list {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+ 
+    list-style: none;
+ 
+    margin: 0;
+    padding: 0;
+}
+ 
+.nav-list a {
+    display: block;
+ 
+    padding: 14px 24px;
+ 
+    background-color: #facc15;
+    color: #172554;
+ 
+    border: 3px solid white;
+    border-radius: 12px;
+ 
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+ 
+    transition: background-color 0.2s;
+}
+ 
+.nav-list a:hover {
+    background-color: #fde68a;
+}
+ 
+.nav-list a.active {
+    background-color: #93c5fd;
+}
+ 
+.nav-list a:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+/* Navigatie Mobiel */
+@media (max-width: 600px) {
+ 
+    .site-header {
+        padding: 12px;
+    }
+ 
+    .nav-list {
+        flex-direction: column;
+        gap: 10px;
+    }
+ 
+    .nav-list a {
+        width: 100%;
+        padding: 16px;
+    }
+ 
+    .content {
+        width: 95%;
+ 
+        margin: 20px auto;
+        padding: 12px;
+ 
+        border-width: 6px;
+    }
+ 
+    .content-box {
+        padding: 16px;
+    }
+}
+
+/*Footer*/
+.site-footer {
+    padding: 16px;
+ 
+    background-color: #1e293b;
+    color: white;
+ 
+    text-align: center;
+}
+ 
+.site-footer p {
+    margin: 0;
+}
+
+/* voor project kaarten*/
+.projecten-lijst {
+    display: grid;
+    gap: 20px;
+}
+ 
+.project-kaart {
+    padding: 20px;
+ 
+    background-color: white;
+    border: 2px solid #1e293b;
+    border-radius: 12px;
+}
+ 
+.project-kaart h2 {
+    margin-top: 0;
+    color: #1e3a8a;
+}
+ 
+.project-kaart p {
+    margin-bottom: 12px;
+}
+
