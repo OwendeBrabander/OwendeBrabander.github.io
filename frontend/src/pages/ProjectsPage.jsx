@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getProjects } from "../api/projectsApi";
+import { Link } from "react-router";
  
 function ProjectsPage() {
     const [projecten, setProjecten] = useState([]);
@@ -61,7 +62,9 @@ function ProjectsPage() {
                             className="project-kaart"
                             key={project.id}
                         >
-                            <h2>{project.titel}</h2>
+                            <h2><Link to={`/projecten/${project.id}`}>
+                                    {project.titel}
+                                </Link></h2>
  
                             <p>{project.beschrijving}</p>
  

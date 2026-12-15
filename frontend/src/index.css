@@ -188,3 +188,37 @@ body::before {
     margin-bottom: 12px;
 }
 
+/* Links */
+.project-kaart a {
+    color: #1d4ed8;
+    font-weight: bold;
+}
+ 
+.project-kaart a:hover {
+    color: #1e3a8a;
+}
+ 
+.project-kaart a:focus-visible,
+.terug-link:focus-visible {
+    outline: 3px solid #facc15;
+    outline-offset: 3px;
+}
+ 
+.terug-link {
+    display: inline-block;
+ 
+    margin-top: 24px;
+    padding: 12px 18px;
+ 
+    background-color: #facc15;
+    color: #172554;
+ 
+    border-radius: 10px;
+ 
+    text-decoration: none;
+    font-weight: bold;
+}
+ 
+.terug-link:hover {
+    background-color: #fde68a;
+}

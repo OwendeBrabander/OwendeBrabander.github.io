@@ -1,11 +1,11 @@
 import { Routes, Route } from "react-router";
  
-import Navbar from "./components/Navbar.jsx";
- 
+import Navbar from "./components/Navbar.jsx"; 
 import HomePage from "./pages/HomePage.jsx";
 import ProjectsPage from "./pages/ProjectsPage.jsx";
 import BlogPage from "./pages/BlogPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
+import ProjectDetailPage from "./pages/ProjectDetailPage.jsx";
  
 function App() {
     return (
@@ -20,12 +20,17 @@ function App() {
                         path="/projecten"
                         element={<ProjectsPage />}
                     />
- 
+
+                    <Route
+                        path="/projecten/:id"
+                        element={<ProjectDetailPage />}
+                    />
+                    
                     <Route
                         path="/blog"
                         element={<BlogPage />}
                     />
- 
+
                     <Route
                         path="*"
                         element={<NotFoundPage />}

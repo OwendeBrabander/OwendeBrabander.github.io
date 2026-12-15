@@ -11,3 +11,19 @@ export async function getProjects(signal) {
  
     return projecten;
 }
+
+export async function getProjectById(id, signal) {
+    const response = await fetch(`/api/projects/${id}`, {
+        signal: signal,
+    });
+ 
+    if (response.status === 404) {
+        return null;
+    }
+ 
+    if (!response.ok) {
+        throw new Error("Het project kon niet worden opgehaald.");
+    }
+ 
+    return await response.json();
+}
