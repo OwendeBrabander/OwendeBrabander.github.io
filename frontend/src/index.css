@@ -222,3 +222,75 @@ body::before {
 .terug-link:hover {
     background-color: #fde68a;
 }
+
+/* Filter dropdown */
+.filter-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+ 
+    margin-bottom: 24px;
+}
+ 
+.filter-container label {
+    font-weight: bold;
+}
+ 
+.filter-container select {
+    padding: 12px;
+ 
+    font: inherit;
+ 
+    background-color: white;
+    border: 2px solid #1e293b;
+    border-radius: 8px;
+}
+ 
+.filter-container select:focus-visible {
+    outline: 3px solid #facc15;
+    outline-offset: 3px;
+}
+ 
+@media (max-width: 600px) {
+    .filter-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+ 
+    .filter-container select {
+        width: 100%;
+    }
+}
+
+/* Blogkaarten */
+.blog-lijst {
+    display: grid;
+    gap: 20px;
+}
+ 
+.blog-kaart {
+    padding: 20px;
+ 
+    background-color: white;
+    border: 2px solid #1e293b;
+    border-radius: 12px;
+}
+ 
+.blog-kaart h2 {
+    margin-top: 0;
+}
+ 
+.blog-kaart a {
+    color: #1d4ed8;
+    font-weight: bold;
+}
+ 
+.blog-kaart a:hover {
+    color: #1e3a8a;
+}
+ 
+.blog-kaart a:focus-visible {
+    outline: 3px solid #facc15;
+    outline-offset: 3px;
+}

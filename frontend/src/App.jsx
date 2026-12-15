@@ -6,6 +6,7 @@ import ProjectsPage from "./pages/ProjectsPage.jsx";
 import BlogPage from "./pages/BlogPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import ProjectDetailPage from "./pages/ProjectDetailPage.jsx";
+import BlogDetailPage from "./pages/BlogDetailPage.jsx";
  
 function App() {
     return (
@@ -25,11 +26,16 @@ function App() {
                         path="/projecten/:id"
                         element={<ProjectDetailPage />}
                     />
-                    
+
                     <Route
                         path="/blog"
                         element={<BlogPage />}
                     />
+
+                    <Route
+                        path="/blog/:id"
+                        element={<BlogDetailPage />}
+                    />  
 
                     <Route
                         path="*"

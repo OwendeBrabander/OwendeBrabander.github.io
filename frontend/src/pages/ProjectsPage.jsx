@@ -6,6 +6,7 @@ function ProjectsPage() {
     const [projecten, setProjecten] = useState([]);
     const [laden, setLaden] = useState(true);
     const [fout, setFout] = useState("");
+    const [gekozenCategorie, setGekozenCategorie] = useState("Alles");
  
     
     useEffect(() => {
@@ -31,17 +32,55 @@ function ProjectsPage() {
                 }
             }
         }
- 
+    
+
         laadProjecten();
- 
+
         return () => {
             controller.abort();
         };
-    }, []);
+}, []);
+
+
+        const categorieen = [
+            "Alles",
+            ...new Set(projecten.map((project) => project.categorie))
+        ];
+
+        const gefilterdeProjecten =
+    gekozenCategorie === "Alles"
+        ? projecten
+        : projecten.filter(
+            (project) => project.categorie === gekozenCategorie
+        );
+ 
+        
+
  
     return (
         <section className="content-box">
             <h1>Mijn projecten</h1>
+
+            
+            <div className="filter-container">
+                <label htmlFor="categorie-filter">
+                    Filter op categorie:
+                </label>
+             
+                <select
+                    id="categorie-filter"
+                    value={gekozenCategorie}
+                    onChange={(event) =>
+                        setGekozenCategorie(event.target.value)
+                    }
+                >
+                    {categorieen.map((categorie) => (
+                        <option key={categorie} value={categorie}>
+                            {categorie}
+                        </option>
+                    ))}
+                </select>
+            </div>
  
             {laden && (
                 <p role="status">Projecten worden geladen...</p>
@@ -54,10 +93,18 @@ function ProjectsPage() {
             {!laden && !fout && projecten.length === 0 && (
                 <p>Er zijn momenteel nog geen projecten.</p>
             )}
+
+            {!laden && !fout &&
+                projecten.length > 0 &&
+                gefilterdeProjecten.length === 0 && (
+                    <p role="status">
+                        Geen projecten gevonden binnen deze categorie.
+                    </p>
+)}
  
-            {!laden && !fout && projecten.length > 0 && (
+            {!laden && !fout && gefilterdeProjecten.length > 0 && (
                 <div className="projecten-lijst">
-                    {projecten.map((project) => (
+                    {gefilterdeProjecten.map((project) => (
                         <article
                             className="project-kaart"
                             key={project.id}
