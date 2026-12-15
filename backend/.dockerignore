@@ -1,0 +1,23 @@
+# .NET buildbestanden
+bin/
+obj/
+ 
+# Git
+.git/
+.gitignore
+ 
+# Visual Studio
+.vs/
+.vscode/
+ 
+# Lokale geheimen
+.env
+.env.*
+!.env.example
+ 
+# Logs
+*.log
+ 
+# Gebruikersspecifieke bestanden
+*.user
+*.suo
