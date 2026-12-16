@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using PortfolioApi.DTOs.Projects;
 using PortfolioApi.Services;
 using Microsoft.AspNetCore.Authorization;
+using PortfolioApi.Filters;
  
 namespace PortfolioApi.Controllers;
  
@@ -40,6 +41,7 @@ public class ProjectsController : ControllerBase
     }
  
     [Authorize(Policy = "CanWrite")]
+    [ValidateCsrfToken]
     [HttpPost]
     public async Task<ActionResult<ProjectDto>> Create(
         CreateProjectDto dto)
@@ -54,6 +56,7 @@ public class ProjectsController : ControllerBase
     }
  
     [Authorize(Policy = "CanWrite")]
+    [ValidateCsrfToken]
     [HttpPut("{id:int}")]
     public async Task<ActionResult<ProjectDto>> Update(
         int id,
@@ -71,6 +74,7 @@ public class ProjectsController : ControllerBase
     }
  
     [Authorize(Policy = "CanWrite")]
+    [ValidateCsrfToken]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {

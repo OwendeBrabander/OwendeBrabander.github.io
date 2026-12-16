@@ -1,3 +1,13 @@
+import { getCsrfToken } from "./csrfApi";
+
+async function csrfHeaders() {
+    const token = await getCsrfToken();
+ 
+    return {
+        "X-CSRF-TOKEN": token
+    };
+}
+
 async function verwerkResponse(response) {
     if (response.ok) {
         return await response.json();
@@ -47,11 +57,13 @@ async function verwerkResponse(response) {
 }
  
 export async function registreer(email, password) {
+    const csrf = await csrfHeaders();
     const response = await fetch("/api/auth/register", {
         method: "POST",
  
         headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            ...csrf
         },
  
         credentials: "include",
@@ -66,11 +78,13 @@ export async function registreer(email, password) {
 }
  
 export async function login(email, password) {
+    const csrf = await csrfHeaders();
     const response = await fetch("/api/auth/login", {
         method: "POST",
  
         headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            ...csrf
         },
  
         credentials: "include",
@@ -97,9 +111,13 @@ export async function haalHuidigeGebruikerOp() {
 }
  
 export async function logout() {
+    const csrf = await csrfHeaders();
     const response = await fetch("/api/auth/logout", {
         method: "POST",
-        credentials: "include"
+        credentials: "include",
+        headers: {
+            ...csrf
+        }
     });
  
     return await verwerkResponse(response);

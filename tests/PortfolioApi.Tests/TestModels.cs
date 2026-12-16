@@ -34,3 +34,8 @@ public class TestBlogpost
 
     public DateTime Publicatiedatum { get; set; }
 }
+
+public class CsrfTokenResponse
+{
+    public string Token { get; set; } = string.Empty;
+}

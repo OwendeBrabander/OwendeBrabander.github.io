@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using PortfolioApi.DTOs.Blogposts;
 using PortfolioApi.Services;
 using Microsoft.AspNetCore.Authorization;
+using PortfolioApi.Filters;
  
 namespace PortfolioApi.Controllers;
  
@@ -45,6 +46,7 @@ public class BlogpostsController : ControllerBase
     }
  
     [Authorize(Policy = "CanWrite")]
+    [ValidateCsrfToken]
     [HttpPost]
     public async Task<ActionResult<BlogpostDto>> Create(
         CreateBlogpostDto dto)
@@ -59,6 +61,7 @@ public class BlogpostsController : ControllerBase
     }
  
     [Authorize(Policy = "CanWrite")]
+    [ValidateCsrfToken]
     [HttpPut("{id:int}")]
     public async Task<ActionResult<BlogpostDto>> Update(
         int id,
@@ -76,6 +79,7 @@ public class BlogpostsController : ControllerBase
     }
  
     [Authorize(Policy = "CanWrite")]
+    [ValidateCsrfToken]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {

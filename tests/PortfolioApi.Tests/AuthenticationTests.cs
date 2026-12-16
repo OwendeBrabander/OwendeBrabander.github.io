@@ -22,6 +22,7 @@ public class AuthenticationTests
         var client = CreateClient();
         var user = CreateUniqueUser("register");
  
+        await CsrfTestHelper.AddCsrfTokenAsync(client);
         // Act
         var response =
             await client.PostAsJsonAsync(
@@ -271,6 +272,7 @@ public class AuthenticationTests
             HttpStatusCode.OK,
             meBeforeLogout.StatusCode);
  
+        await CsrfTestHelper.AddCsrfTokenAsync(client);
         // Act
         var logoutResponse =
             await client.PostAsync(
@@ -315,12 +317,14 @@ public class AuthenticationTests
             "TestPassword1!");
     }
  
-    private static Task<HttpResponseMessage> RegisterAsync(
+    private static async Task<HttpResponseMessage> RegisterAsync(
         HttpClient client,
         string email,
         string password)
     {
-        return client.PostAsJsonAsync(
+        await CsrfTestHelper.AddCsrfTokenAsync(client);
+
+        return await client.PostAsJsonAsync(
             "/api/auth/register",
             new
             {
@@ -329,12 +333,14 @@ public class AuthenticationTests
             });
     }
  
-    private static Task<HttpResponseMessage> LoginAsync(
+    private static async Task<HttpResponseMessage> LoginAsync(
         HttpClient client,
         string email,
         string password)
     {
-        return client.PostAsJsonAsync(
+        await CsrfTestHelper.AddCsrfTokenAsync(client);
+
+        return await client.PostAsJsonAsync(
             "/api/auth/login",
             new
             {

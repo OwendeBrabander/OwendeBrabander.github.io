@@ -19,3 +19,6 @@ dist/
 # Lokale editorinstellingen
 .vscode/
 .idea/
+
+# Lokale TLS-certificaten
+certs/

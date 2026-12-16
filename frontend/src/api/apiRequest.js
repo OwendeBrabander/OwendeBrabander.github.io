@@ -1,12 +1,24 @@
 import { geefApiFoutmelding } from "./apiErrors";
+import { getCsrfToken } from "./csrfApi";
  
 export async function apiRequest(url, options = {}) {
     let response;
- 
-    try {
+
+ const method = (options.method ?? "GET").toUpperCase();
+
+const headers = new Headers(options.headers);
+
+try {
+if (["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
+    const token = await getCsrfToken();
+
+    headers.set("X-CSRF-TOKEN", token);
+}
+    
         response = await fetch(url, {
             credentials: "include",
-            ...options
+            ...options,
+            headers
         });
     } catch {
         throw new Error(

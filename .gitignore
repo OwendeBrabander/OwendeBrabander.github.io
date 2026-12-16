@@ -20,3 +20,11 @@
  
 # Vite build output
 **/dist/
+
+# Lokale configuratie en geheimen
+.env
+.env.*
+!.env.example
+
+# Lokale HTTPS-certificaten
+frontend/certs/

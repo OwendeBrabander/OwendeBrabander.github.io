@@ -3,7 +3,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using PortfolioApi.DTOs.Auth;
- 
+using PortfolioApi.Filters;
+
 namespace PortfolioApi.Controllers;
  
 [ApiController]
@@ -22,6 +23,7 @@ public class AuthController : ControllerBase
     }
  
     [AllowAnonymous]
+    [ValidateCsrfToken]
     [HttpPost("register")]
     public async Task<ActionResult<AuthUserDto>> Register(
         RegisterDto dto)
@@ -92,6 +94,7 @@ public class AuthController : ControllerBase
     }
  
     [AllowAnonymous]
+    [ValidateCsrfToken]
     [HttpPost("login")]
     public async Task<ActionResult<AuthUserDto>> Login(
         LoginDto dto)
@@ -134,6 +137,7 @@ public class AuthController : ControllerBase
     }
  
     [Authorize]
+    [ValidateCsrfToken]
     [HttpPost("logout")]
     public async Task<ActionResult<MessageDto>> Logout()
     {

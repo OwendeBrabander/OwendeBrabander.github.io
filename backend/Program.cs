@@ -7,6 +7,17 @@ var builder = WebApplication.CreateBuilder(args);
  
 // Controllers beschikbaar maken via dependency injection.
 builder.Services.AddControllers();
+
+// Nodig om antiforgery-tokens te genereren en te valideren.
+builder.Services.AddAntiforgery(options =>
+{
+    options.HeaderName = "X-CSRF-TOKEN";
+ 
+    options.Cookie.Name = "PortfolioApi.Csrf";
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    options.Cookie.SameSite = SameSiteMode.Strict;
+});
  
 // Nodig om informatie over endpoints te verzamelen.
 builder.Services.AddEndpointsApiExplorer();

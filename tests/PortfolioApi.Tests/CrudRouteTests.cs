@@ -28,6 +28,8 @@ public class CrudRouteTests
             client,
             user.Email,
             user.Password);
+
+            await CsrfTestHelper.AddCsrfTokenAsync(client);
  
         await AddRoleAsync(
             user.Email,
@@ -37,6 +39,9 @@ public class CrudRouteTests
             client,
             user.Email,
             user.Password);
+
+
+            await CsrfTestHelper.AddCsrfTokenAsync(client);
  
         var uniqueValue = Guid.NewGuid().ToString("N");
  
@@ -222,6 +227,8 @@ public class CrudRouteTests
             client,
             user.Email,
             user.Password);
+
+            await CsrfTestHelper.AddCsrfTokenAsync(client);
  
         var uniqueValue = Guid.NewGuid().ToString("N");
  
@@ -405,6 +412,8 @@ public class CrudRouteTests
         string email,
         string password)
     {
+        await CsrfTestHelper.AddCsrfTokenAsync(client);
+
         var response =
             await client.PostAsJsonAsync(
                 "/api/auth/register",
@@ -430,6 +439,8 @@ public class CrudRouteTests
         string email,
         string password)
     {
+        await CsrfTestHelper.AddCsrfTokenAsync(client);
+        
         var response =
             await client.PostAsJsonAsync(
                 "/api/auth/login",

@@ -104,7 +104,9 @@ public class AuthorizationTests
         await LoginAsync(
             client,
             user.Email,
-            user.Password);
+            user.Password); 
+            
+            await CsrfTestHelper.AddCsrfTokenAsync(client);
  
         var project = CreateProjectRequest(
             "Project van Editor");
@@ -130,6 +132,49 @@ public class AuthorizationTests
             "Project van Editor",
             createdProject.Titel);
     }
+
+    [Fact]
+public async Task CreateProject_AsEditor_WithoutCsrfToken_ReturnsBadRequest()
+{
+    // Arrange
+    var client = CreateClient();
+    var user = CreateUniqueUser("editor-no-csrf");
+
+    await RegisterAsync(
+        client,
+        user.Email,
+        user.Password);
+
+    await AddRoleAsync(
+        user.Email,
+        "Editor");
+
+    await LoginAsync(
+        client,
+        user.Email,
+        user.Password);
+
+    var project = CreateProjectRequest(
+        "Project zonder CSRF-token");
+
+    // Act
+    var response = await client.PostAsJsonAsync(
+        "/api/projects",
+        project);
+
+    // Assert
+    Assert.Equal(
+        HttpStatusCode.BadRequest,
+        response.StatusCode);
+
+    var responseBody =
+        await response.Content.ReadAsStringAsync();
+
+    Assert.Contains(
+        "CSRF",
+        responseBody,
+        StringComparison.OrdinalIgnoreCase);
+}
  
     [Fact]
     public async Task CreateBlogpost_AsAdmin_ReturnsCreated()
@@ -151,6 +196,8 @@ public class AuthorizationTests
             client,
             user.Email,
             user.Password);
+
+        await CsrfTestHelper.AddCsrfTokenAsync(client);
  
         var blogpost = new
         {
@@ -226,6 +273,9 @@ public class AuthorizationTests
         string email,
         string password)
     {
+
+        await CsrfTestHelper.AddCsrfTokenAsync(client);
+
         var response =
             await client.PostAsJsonAsync(
                 "/api/auth/register",
@@ -245,6 +295,9 @@ public class AuthorizationTests
         string email,
         string password)
     {
+
+        await CsrfTestHelper.AddCsrfTokenAsync(client);
+
         var response =
             await client.PostAsJsonAsync(
                 "/api/auth/login",
