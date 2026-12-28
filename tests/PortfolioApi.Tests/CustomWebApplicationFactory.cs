@@ -29,15 +29,27 @@ public class CustomWebApplicationFactory
             {
                 services.Remove(descriptor);
             }
- 
+
+            var testServerConnection =
+                Environment.GetEnvironmentVariable(
+                    "TEST_SQL_CONNECTION");
+             
+            var connectionString =
+                string.IsNullOrWhiteSpace(testServerConnection)
+                    ? "Server=(localdb)\\MSSQLLocalDB;" +
+                      $"Database={_databaseName};" +
+                      "Trusted_Connection=True;" +
+                      "TrustServerCertificate=True;"
+                    : new Microsoft.Data.SqlClient.SqlConnectionStringBuilder(
+                        testServerConnection)
+                    {
+                        InitialCatalog = _databaseName
+                    }.ConnectionString;
+             
             services.AddDbContext<PortfolioDbContext>(
                 options =>
                 {
-                    options.UseSqlServer(
-                        "Server=(localdb)\\MSSQLLocalDB;" +
-                        $"Database={_databaseName};" +
-                        "Trusted_Connection=True;" +
-                        "TrustServerCertificate=True;");
+                    options.UseSqlServer(connectionString);
                 });
  
             var serviceProvider = services.BuildServiceProvider();
