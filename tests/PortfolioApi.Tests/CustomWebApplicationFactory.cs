@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using PortfolioApi.Data;
+using Microsoft.Data.SqlClient;
  
 namespace PortfolioApi.Tests;
  
@@ -11,6 +12,7 @@ public class CustomWebApplicationFactory
 {
     private readonly string _databaseName =
         $"PortfolioApiTests_{Guid.NewGuid():N}";
+        private string? _testConnectionString;
  
     protected override void ConfigureWebHost(
         IWebHostBuilder builder)
@@ -45,6 +47,8 @@ public class CustomWebApplicationFactory
                     {
                         InitialCatalog = _databaseName
                     }.ConnectionString;
+
+                    _testConnectionString = connectionString;
              
             services.AddDbContext<PortfolioDbContext>(
                 options =>
@@ -67,13 +71,15 @@ public class CustomWebApplicationFactory
 
     protected override void Dispose(bool disposing)
     {
-        if (disposing)
+        if (disposing &&
+            !string.IsNullOrWhiteSpace(_testConnectionString))
         {
-            using var scope = Services.CreateScope();
+            var options = new DbContextOptionsBuilder<PortfolioDbContext>()
+                .UseSqlServer(_testConnectionString)
+                .Options;
      
-            var context =
-                scope.ServiceProvider
-                    .GetRequiredService<PortfolioDbContext>();
+            using var context =
+                new PortfolioDbContext(options);
      
             context.Database.EnsureDeleted();
         }
